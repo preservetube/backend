@@ -10,8 +10,10 @@ import html from '@/router/html'
 import admin from '@/router/admin'
 import { startRestorePoller } from '@/utils/glacierPoller'
 import { startInboxPoller } from '@/utils/inbox'
+import advertising from '@/utils/advertising'
 
 const app = new Elysia()
+app.use(advertising)
 app.use(latest)
 app.use(search)
 app.use(transparency)
