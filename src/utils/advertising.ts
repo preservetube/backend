@@ -1,9 +1,10 @@
 import { Elysia, mapResponse } from 'elysia'
-import configuration from '../../countries.json'
+import configuration from '../../continents.json'
 import redis from '@/utils/redis'
+import adContinents from '@/utils/ad-continents'
 import { trackAdvertising } from './advertising-client.js'
 
-const countries: Record<string, { chance: string, network: string, html: string }[]> = configuration
+const continents: Record<string, { chance: string, network: string, html: string }[]> = configuration
 
 async function getAdcash() {
   try {
@@ -34,10 +35,12 @@ export default new Elysia({ name: 'advertising' })
     set.headers['cache-control'] = 'private, no-store'
     if (headers.cookie?.split(';').some(cookie => cookie.trim() === 'preservetube_sponsor=1')) return
     const country = headers['cf-ipcountry']
-    if (!country || !Object.hasOwn(countries, country)) return
+    if (!country) return
+    const continent = adContinents[country]
+    if (!continent || !Object.hasOwn(continents, continent)) return
 
     let roll = Math.random()
-    for (const ad of countries[country]) {
+    for (const ad of continents[continent]) {
       const [numerator, denominator] = ad.chance.split('/').map(Number)
       roll -= numerator / denominator
       if (roll >= 0) continue
