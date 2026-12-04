@@ -31,6 +31,7 @@ export default new Elysia({ name: 'advertising' })
     if (typeof contentType !== 'string' || !contentType.startsWith('text/html')) return
 
     const html = typeof response === 'string' ? response : await mapResponse(response, set, request).text()
+    if (set.status === 404 || set.status === 'Not Found') return
     if (!html.includes('</head>')) return
     set.headers['cache-control'] = 'private, no-store'
     const country = headers['cf-ipcountry']
@@ -49,6 +50,7 @@ export default new Elysia({ name: 'advertising' })
         const adcash = await getAdcash()
         advertising = advertising.replaceAll('<adcash>', () => adcash)
       }
+      advertising = advertising.replaceAll(/<script\b/gi, '<script data-preservetube-ad')
       const props = JSON.stringify({ country, network: ad.network }).replaceAll('<', '\\u003c')
       const served = Boolean(advertising.trim())
       return html

@@ -13,6 +13,22 @@ export function trackAdvertising(props, served) {
   if (!served) return
   window.plausible('Ad Served', options)
 
+  let scriptLoaded = false
+  let scriptFailed = false
+  function scriptResult(event) {
+    if (!(event.target instanceof HTMLScriptElement) || !event.target.hasAttribute('data-preservetube-ad')) return
+    if (event.type === 'load' && !scriptLoaded) {
+      scriptLoaded = true
+      window.plausible('Ad Script Loaded', options)
+    } else if (event.type === 'error' && !scriptFailed) {
+      scriptFailed = true
+      document.getElementById('sponsor-notice')?.remove()
+      window.plausible('Ad Script Error', options)
+    }
+  }
+  document.addEventListener('load', scriptResult, true)
+  document.addEventListener('error', scriptResult, true)
+
   let interacted = false
   let clicks = 0
   try {
@@ -33,13 +49,14 @@ export function trackAdvertising(props, served) {
     }
     if (clicks >= 2) {
       document.getElementById('sponsor-notice')?.remove()
-      document.removeEventListener('click', sponsorClicked, true)
+      window.removeEventListener('click', sponsorClicked, true)
     }
   }
-  document.addEventListener('click', sponsorClicked, true)
+  // Register before provider window handlers can stop clicks from reaching document.
+  window.addEventListener('click', sponsorClicked, true)
 
   function check() {
-    if (clicks >= 2) {
+    if (clicks >= 2 || scriptFailed) {
       document.getElementById('sponsor-notice')?.remove()
     }
     const bait = document.createElement('div')

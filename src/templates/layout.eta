@@ -29,7 +29,7 @@
 
 		<link href="https://static.blob.im/fonts.css" rel="stylesheet" type="text/css">
 
-		<% if (it.manualAnalytics) { %>
+		<% if (!it.isMissing && it.manualAnalytics) { %>
 			<script defer data-domain="preservetube.com" src="https://a.gloe.net/js/script.manual.js"></script>
 			<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 			<script>
@@ -42,7 +42,7 @@
 				}
 				plausible('pageview', { u: prepareUrl(["v"]) + window.location.search });
 			</script>
-    <% } else { %>
+    <% } else if (!it.isMissing) { %>
             <meta name="profiton-domain-verification" content="5d0680505854d6f7348795041a62946d35d443d22bc87fbe5b1c1445bd4eb97a" />
 			<script defer data-domain="preservetube.com" src="https://a.gloe.net/js/script.js"></script>
 		<% } %>
