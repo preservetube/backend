@@ -13,19 +13,34 @@ export function trackAdvertising(props, served) {
   if (!served) return
   window.plausible('Ad Served', options)
 
+  let interacted = false
+  let clicks = 0
+  try {
+    clicks = Number(localStorage.getItem('preservetube_sponsor_clicks')) || 0
+  } catch {}
+
   function sponsorClicked(event) {
     if (!event.isTrusted) return
-    // The first user click is treated as an ad opening, not a confirmed impression.
-    document.cookie = `preservetube_sponsor=1; Max-Age=86400; Path=/; SameSite=Lax${window.location.protocol === 'https:' ? '; Secure' : ''}`
-    document.getElementById('sponsor-notice')?.remove()
-    document.removeEventListener('click', sponsorClicked, true)
+    if (!interacted) {
+      interacted = true
+      window.plausible('Ad Interaction', options)
+    }
+    if (clicks < 2) {
+      clicks++
+      try {
+        localStorage.setItem('preservetube_sponsor_clicks', String(clicks))
+      } catch {}
+    }
+    if (clicks >= 2) {
+      document.getElementById('sponsor-notice')?.remove()
+      document.removeEventListener('click', sponsorClicked, true)
+    }
   }
   document.addEventListener('click', sponsorClicked, true)
 
   function check() {
-    if (document.cookie.split(';').some(cookie => cookie.trim() === 'preservetube_sponsor=1')) {
+    if (clicks >= 2) {
       document.getElementById('sponsor-notice')?.remove()
-      document.removeEventListener('click', sponsorClicked, true)
     }
     const bait = document.createElement('div')
     bait.className = 'adsbox ad-banner ad-unit'

@@ -2,17 +2,17 @@
 
 <div class="text">
   <div class="part">
-    <strong>Last updated:</strong> 2026-12-01
+    <strong>Last updated:</strong> 2026-12-04
   </div>
 
   <div class="part">
     <div class="title">Anonymous Analytics</div>
     PreserveTube uses <a href="https://plausible.io/">Plausible</a> to get an aproximate number of active users, and the most watched videos. 
     No identifiable information, such as IPs, is stored. This Plausible instance is selfhosted, and not proxied through Cloudflare.
-    On pages selected for advertising, we also measure ad assignment and delivery by country and advertising network.
+    On pages selected for advertising, we also measure ad assignment, delivery, and the first trusted click by country and advertising network. A click does not confirm an advertising impression or that a sponsor page opened.
     When advertising is served, we estimate whether an ad blocker is present using a temporary page element and harmless local resource requests.
     These measurements use the existing analytics service without adding cookies or persistent visitor identifiers.
-    After your first click on a page served advertising, we set a <code>preservetube_sponsor</code> cookie for 24 hours to suppress further advertising HTML and its notice in this browser. The click is treated as the sponsor opening; it does not confirm an advertising impression. This cookie contains no unique visitor identifier.
+    We store a click count capped at two in localStorage under <code>preservetube_sponsor_clicks</code> to hide the sponsor notice after two trusted clicks on pages served advertising. This contains no unique visitor identifier and does not suppress advertising. Advertising providers manage how often sponsor pages open.
     <br><br>
 
     <div class="title">Reverse Proxying</div>

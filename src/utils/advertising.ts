@@ -33,7 +33,6 @@ export default new Elysia({ name: 'advertising' })
     const html = typeof response === 'string' ? response : await mapResponse(response, set, request).text()
     if (!html.includes('</head>')) return
     set.headers['cache-control'] = 'private, no-store'
-    if (headers.cookie?.split(';').some(cookie => cookie.trim() === 'preservetube_sponsor=1')) return
     const country = headers['cf-ipcountry']
     if (!country) return
     const continent = adContinents[country]
