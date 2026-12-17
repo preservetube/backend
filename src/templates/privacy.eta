@@ -2,7 +2,7 @@
 
 <div class="text">
   <div class="part">
-    <strong>Last updated:</strong> 2026-12-04
+    <strong>Last updated:</strong> 2026-12-17
   </div>
 
   <div class="part">
@@ -12,7 +12,7 @@
     On pages selected for advertising, we also measure ad assignment, delivery, and the first trusted click by country and advertising network. A click does not confirm an advertising impression or that a sponsor page opened.
     When advertising is served, we estimate whether an ad blocker is present using a temporary page element and harmless local resource requests.
     These measurements use the existing analytics service without adding cookies or persistent visitor identifiers.
-    We store a click count capped at two in localStorage under <code>preservetube_sponsor_clicks</code> to hide the sponsor notice after two trusted clicks on pages served advertising. This contains no unique visitor identifier and does not suppress advertising. Advertising providers manage how often sponsor pages open.
+    The sponsor notice stays visible on pages served advertising. Advertising providers manage how often sponsor pages open.
     <br><br>
 
     <div class="title">Reverse Proxying</div>

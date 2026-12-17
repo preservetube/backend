@@ -22,7 +22,6 @@ export function trackAdvertising(props, served) {
       window.plausible('Ad Script Loaded', options)
     } else if (event.type === 'error' && !scriptFailed) {
       scriptFailed = true
-      document.getElementById('sponsor-notice')?.remove()
       window.plausible('Ad Script Error', options)
     }
   }
@@ -30,35 +29,17 @@ export function trackAdvertising(props, served) {
   document.addEventListener('error', scriptResult, true)
 
   let interacted = false
-  let clicks = 0
-  try {
-    clicks = Number(localStorage.getItem('preservetube_sponsor_clicks')) || 0
-  } catch {}
-
   function sponsorClicked(event) {
     if (!event.isTrusted) return
     if (!interacted) {
       interacted = true
       window.plausible('Ad Interaction', options)
     }
-    if (clicks < 2) {
-      clicks++
-      try {
-        localStorage.setItem('preservetube_sponsor_clicks', String(clicks))
-      } catch {}
-    }
-    if (clicks >= 2) {
-      document.getElementById('sponsor-notice')?.remove()
-      window.removeEventListener('click', sponsorClicked, true)
-    }
   }
   // Register before provider window handlers can stop clicks from reaching document.
   window.addEventListener('click', sponsorClicked, true)
 
   function check() {
-    if (clicks >= 2 || scriptFailed) {
-      document.getElementById('sponsor-notice')?.remove()
-    }
     const bait = document.createElement('div')
     bait.className = 'adsbox ad-banner ad-unit'
     bait.style.cssText = 'position:absolute;left:-10000px;top:0;width:1px;height:1px;pointer-events:none'
