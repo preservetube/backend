@@ -48,7 +48,7 @@ async function uploadImage(id: string, url: string) {
     body: arrayBuffer
   })
   if (!uploaded.ok) throw new Error(`failed to upload video - ${uploaded.status} (${uploaded.statusText}) ${await uploaded.text()}`)
-  return uploaded.url.replace(keys.endpoint, 'https://s5.archive.party')
+  return uploaded.url.replace(keys.endpoint, 'https://s0-s5.archive.party')
 }
 
 export { uploadVideo, uploadImage }
