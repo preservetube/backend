@@ -97,6 +97,13 @@ app.get('/about', async ({ set }) => {
   }))
 })
 
+app.get('/ethos', async ({ set }) => {
+  set.headers['Content-Type'] = 'text/html; charset=utf-8'
+  return await m(eta.render('./ethos', {
+    title: 'PreserveTube’s Ethos',
+  }))
+})
+
 app.get('/abuse', async ({ set }) => {
   set.headers['Content-Type'] = 'text/html; charset=utf-8'
   return await m(eta.render('./abuse', {

@@ -6,6 +6,8 @@ import type {
 } from 'kysely'
 
 export interface Database {
+  channel_removals: { channel_id: string, name: string, removal_date: Date }
+  channel_removal_videos: { channel_id: string, video_id: string, source: string }
   videos: VideosTable
   reports: ReportsTable
   files: FilesTable

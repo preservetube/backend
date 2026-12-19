@@ -1,6 +1,13 @@
 <% layout('./layout') %>
 
 <div class="container">
+  <aside class="ethos-notice" aria-labelledby="ethos-notice-title">
+    <h2 id="ethos-notice-title" class="title">I’m changing what PreserveTube keeps</h2>
+    <p>I want to focus the archive on videos I find meaningful. If a video you care about is listed for removal, you have 15 days from the notice to ask me to keep it.</p>
+    <a href="/ethos">Read PreserveTube’s ethos</a>
+    <a href="/deletion">See upcoming removals</a>
+  </aside>
+
   <form class="archive" action="save">
     <div class="title">Archive a Youtube Video</div>
 
@@ -129,6 +136,7 @@
 
 
 <style>
+	.ethos-notice,
 	form {
 		margin-left: auto;
 		margin-right: auto;
@@ -136,9 +144,20 @@
 		padding-left: 10px;
 		padding-right: 10px;
 		padding-bottom: 10px;
+		width: 50%;
+	}
+
+	form {
 		background-color: #515359;
 		color: white;
-		width: 50%;
+	}
+
+	.ethos-notice {
+		box-sizing: border-box;
+		width: calc(50% + 20px);
+		padding: 12px 16px;
+		background-color: #fff;
+		border: 2px dashed #6d8caf;
 	}
 
 	.title {
@@ -146,8 +165,23 @@
 		font-size: 16px;
 	}
 
+	.ethos-notice,
 	.archive {
 		margin-top: 2%;
+	}
+
+	.ethos-notice h2 {
+		margin: 0;
+	}
+
+	.ethos-notice p {
+		margin: 5px 0;
+	}
+
+	.ethos-notice a {
+		display: inline-block;
+		margin-right: 10px;
+		text-decoration: underline;
 	}
 
 	.playlist,
@@ -197,6 +231,10 @@
 	}
 
 	@media only screen and (max-width: 768px) {
+		.ethos-notice {
+			width: calc(85% + 20px);
+		}
+
 		form {
 			width: 85%;
 		}

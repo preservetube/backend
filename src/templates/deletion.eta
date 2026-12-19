@@ -1,82 +1,72 @@
 <% layout('./layout') %>
 
 <div class="page">
-  <p style="margin-top: 1rem;">
-    To help preserve storage, PreserveTube will start removing videos that serve little to no purpose -- things like blank screens, timers, and relaxation music; anything that could be computer-generated without any human involvement. That said, every video will be reviewed manually before deletion, so nothing gets removed without a proper look.
+  <h1>Removal notices and deletion history</h1>
+  <p>
+    I want PreserveTube to keep the videos I find meaningful. I'm using the priorities I laid out in <a class="a" href="/ethos">PreserveTube's ethos</a> to review what's already in the archive.
+  </p>
+  <p>
+    I announce these removals here at least 15 days in advance. During that time, you can download an available copy or ask me to keep a video.
+  </p>
+  <p>
+    To appeal a removal, email <a class="a" href="mailto:admin@preservetube.com">admin@preservetube.com</a> with the video link and a short explanation of why it matters. It helps to know if the video documents an event or if this is the only copy you know of.
   </p>
 
-  <p style="margin-top: 1rem;">
-    The deletion process goes through three stages:
-  </p>
-  <ul>
-    <li><b>pending_delete</b>: The video has been flagged as a candidate for deletion. It'll stay in this stage for ~a week, so if anyone has concerns, there's plenty of time to contest it.</li>
-    <li><b>soft_delete</b>: The video is moved to cold storage, meaning it won't be viewable on the site anymore -- but it's still recoverable.</li>
-    <li><b>deleted</b>: The video is permanently removed.</li>
-  </ul>
+  <table class="channel-removals">
+    <caption>Upcoming channel removals</caption>
+    <thead>
+      <tr>
+        <th scope="col">Channel</th>
+        <th scope="col">Video count</th>
+        <th scope="col">Removal date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!it.channelRemovals.length) { %>
+        <tr><td colspan="3">No channel removals are currently scheduled.</td></tr>
+      <% } %>
+      <% for (const channel of it.channelRemovals) { %>
+        <tr>
+          <td>
+            <details>
+              <summary><%= channel.name %></summary>
+              <ul>
+                <% for (const video of channel.videos) { %>
+                  <li><a href="/watch?v=<%= video.id %>"><%= video.title || video.id %></a></li>
+                <% } %>
+              </ul>
+            </details>
+          </td>
+          <td><%= channel.videos.length %></td>
+          <td><time datetime="<%= channel.date %>"><%= channel.displayDate %></time></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
 
-  <p style="margin-top: 1rem;">
-    All videos that are in any stage of deletion are displayed below for the sake of transparency. If you see a video that you think shouldn't be deleted, please <a class="a" href="/about">email me</a> with the video link and an explanation of why you think it should be preserved.
-  </p>
-
-  <% if (it.pendingDelete.length != 0) { %>
-    <h2 class="stage-header">
-      pending_delete
-      <span class="stage-desc">Videos queued for deletion but not yet processed. If you'd like to contest this, <a class="a" href="/about">email me</a>.</span>
-    </h2>
-    <div class="container">
-      <% it.pendingDelete.forEach(function(v){ %>
-        <a href="https://youtube.com/watch?v=<%= v.id %>">
-          <div class="video">
-            <img src="<%= v.thumbnail %>" class="video__thumbnail">
-            <div>
-              <h3><%= v.title %></h3>
-              <p class="video__channel"><%= v.channel %></p>
-            </div>
-          </div>
-        </a>
-      <% }) %>
-    </div>
-  <% } %>
-
-  <% if (it.softDelete.length != 0) { %>
-    <h2 class="stage-header">
-      soft_delete
-      <span class="stage-desc">Videos marked as deleted but still recoverable.</span>
-    </h2>
-    <div class="container">
-      <% it.softDelete.forEach(function(v){ %>
-        <a href="https://youtube.com/watch?v=<%= v.id %>">
-          <div class="video">
-            <img src="<%= v.thumbnail %>" class="video__thumbnail">
-            <div>
-              <h3><%= v.title %></h3>
-              <p class="video__channel"><%= v.channel %></p>
-            </div>
-          </div>
-        </a>
-      <% }) %>
-    </div>
-  <% } %>
-  
-
-  <% if (it.deleted.length != 0) { %>
-    <h2 class="stage-header">
-      deleted
-      <span class="stage-desc">Videos permanently removed.</span>
-    </h2>
-    <div class="container">
-      <% it.deleted.forEach(function(v){ %>
-        <a href="https://youtube.com/watch?v=<%= v.id %>">
-          <div class="video">
-            <img src="<%= v.thumbnail %>" class="video__thumbnail">
-            <div>
-              <h3><%= v.title %></h3>
-              <p class="video__channel"><%= v.channel %></p>
-            </div>
-          </div>
-        </a>
-      <% }) %>
-    </div>
+  <% for (const [stage, videos] of [
+    ['Upcoming individual removals', it.pendingDelete],
+    ['Removed but still recoverable', it.softDelete],
+    ['Permanently removed videos', it.deleted]
+  ]) { %>
+    <% if (!videos.length) continue %>
+    <table>
+      <caption><%= stage %> (<%= videos.length %>)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Video</th>
+          <th scope="col">Channel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const video of videos) { %>
+          <tr>
+            <td><a href="/watch?v=<%= video.id %>"><%= video.title || video.id %></a></td>
+            <td><%= video.channel %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
   <% } %>
 </div>
 
@@ -84,48 +74,61 @@
   .page {
     margin: 0 auto;
     padding: 5px 10px 10px;
-    width: 65%;
+    max-width: 70rem;
   }
 
-  .stage-header {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 12px;
+  table {
+    width: 100%;
+    margin-top: 2rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+    overflow-wrap: anywhere;
   }
 
-  .stage-desc {
-    font-size: 0.9rem;
-    font-weight: normal;
-    color: #aaa;
+  caption {
+    margin-bottom: 0.75rem;
+    text-align: left;
+    font-size: 1.25rem;
+    font-weight: bold;
   }
 
-  .container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+  th, td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
   }
 
-  .video {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  th {
+    background: #f2f2f2;
   }
 
-  .video__thumbnail {
-    width: 160px;
-    flex-shrink: 0;
+  th:last-child {
+    width: 28%;
   }
 
-  h3 {
-    margin: 0 0 4px;
-    font-size: 1.1rem;
+  .channel-removals th:first-child {
+    width: 52%;
   }
 
-  .video__channel {
-    margin: 0;
-    font-size: 0.85rem;
-    color: #aaa;
+  .channel-removals summary {
+    cursor: pointer;
+  }
+
+  .channel-removals ul {
+    padding-left: 1.25rem;
+  }
+
+  tbody tr:hover, tbody tr:focus-within {
+    background: #fff2cf;
+  }
+
+  td a {
+    color: #15539b;
+  }
+
+  td a:hover, td a:focus-visible {
+    text-decoration: underline;
   }
 
   .a {

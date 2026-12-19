@@ -1,0 +1,114 @@
+<% layout('./layout') %>
+
+<article>
+  <header>
+    <h2>PreserveTube's Ethos</h2>
+    <small><time datetime="2026-12-19">December 19, 2026</time></small>
+  </header>
+
+  <p>
+  I started PreserveTube in 2023 at age 14. At the time, I wanted to make a website where I could archive
+  YouTube videos I personally found valuable. The idea started from watching LiveOverflow's Minecraft series,
+  in which <a href="https://lyra.horse/">Lyra Rebane</a> found the server IP by looking at an old version of a YouTube
+  video in which it wasn't censored.
+  </p>
+  <p>
+  I found that cool and wanted to build a version of my own. At the time, I had no idea that it would end up where it
+  is today.
+  </p>
+
+  <h3>The cost of preservation</h3>
+  <p>PreserveTube started by (ab)using Storj's free trial. They offered a pretty generous free trial (I believe 100GB) at
+  the time, which I made use of (across 12 accounts :)). Once that went away, the generous folk at Lain.la offered free
+  storage, which I gladly made use of. Understandably so, the usage went up very fast, and they set limits on what they were willing
+  to give.</p>
+
+  <p>Since then, I've been paying for the infrastructure out of pocket. I've had to move out of both Storj and Lain.la, and now
+  everything is on my own infrastructure. </p>
+
+  <p>These costs have started adding up and now total $1,407 per year. That's down from $1,800 per year
+  after I optimised the storage structures. This is a not insignificant amount of money. But I've been willing to fork it out so far.</p>
+
+  <p>Today, PreserveTube stores 69TB of archives for $1.7/TB/month. This is impressive by any measure and is what built my experience
+  in bringing down infrastructure costs. </p>
+
+  <p>Making PreserveTube anywhere near profitable is impossible. Ads pay little to nothing (based on experiments so far, around $324 per year), and
+  the infrastructure setup is already as cheap as it can be.</p>
+
+  <h3>Is it worth it?</h3>
+  <p>For the past year(s), I've been questioning if it's really worth it, and every time I think about it, I come to the conclusion that the answer is <i>no</i>.
+  PreserveTube has been a chore for me for the better part of 2 years, a chore which has been digging into my pocket for, in my opinion, little to no reason.
+  The things I find important in life have also changed.</p>
+
+  <p>Something has to change.</p>
+
+  <h3>Changing the focus</h3>
+  <p>What has to change is the focus. Allowing archives from everyone of everything is unsustainable and always will be. For a few years, I've had a
+  pop-up asking users to consider what they're archiving, and yet nobody seems to do so. Or, if they do, their priorities do not align with mine.</p>
+
+  <p>But, at the end of the day, I'm the one paying out of pocket, and therefore I need to decide what should and should not be paid for. Therefore, a
+  change of focus to align with mine is needed.</p>
+
+  <h3>Define meaningful</h3>
+  <p>Finding a definition for meaningful is hard, of course. In the past, I've tried using LLMs to sort through incoming archives, and yet it never fully succeeded due to
+  the LLMs' inability to know what truly is meaningful. Meaningfulness is very subjective.</p>
+
+  <p>I personally find news meaningful. I find people's opinions meaningful. I find commentary meaningful. I find piano meaningful. But that's not all that is meaningful.</p>
+
+  <p>Everyone has different things they find meaningful, and I can agree with some of them, but not all. I don't find gameplay footage meaningful. I don't find reaction VODs meaningful.
+  I don't find the whole Disney Junior catalogue meaningful. I don't find every math course in Portuguese ever produced meaningful. </p>
+
+  <p>This is not black and white, obviously, but distinctions are obvious. I trust some people (you know who you are) to make this distinction. These people should be allowed to archive videos.</p>
+
+  <h3>Who gets to archive?</h3>
+  <p>For one, open archives will not likely make a comeback soon. When I closed archives 2 weeks ago, I noticed that the people emailing me to request archives
+  fell into two camps: polite people with meaningful stuff to archive and demanding children (for lack of a better term). There is no way to reason with the latter.</p>
+
+  <p>Rate limits have always been in place, yet the second camp has always been demanding. Ways around rate limits, free proxies… You name it, they've done it. It really is tiring.</p>
+
+  <p>Therefore, when and if archives do come back, an account reputation system will be in place, in which only the first camp can archive videos.</p>
+
+  <h3>Applying the new focus to the past</h3>
+  <p>The mess left behind still continues to affect PreserveTube's current state. Therefore, the new focus will be applied to already archived videos.</p>
+
+  <p>I will be removing videos archived in the past which don't align with the current focus.</p>
+
+  <p><strong>Before anything is removed, it will be checked to ensure that it hasn't already been removed and that its length is still the same.
+  If either of those is different, then it is kept, since the change makes it worth keeping.</strong></p>
+
+  <p>Otherwise, I do not find it worth it to keep waiting for the possibility that it gets removed. </p>
+
+  <h3>How will removals work?</h3>
+  <p>Once in a full moon, I will go through the biggest channels (by size) and choose some which I will mark for removal. If nobody contests these removals in 15 days, they will be removed. These removals will be fully transparent
+  through the existing <a href="/deletion">deletion page</a>. It's simple. </p>
+
+  <h3>What's next?</h3>
+  <p>I don't really know what's next. I'd like to get PreserveTube to a point where I'm happy with what I'm paying to keep and I enjoy working on it again. That's enough for me.</p>
+
+  <p>If there are any questions, feel free to <a href="mailto:admin@preservetube.com">email me</a>. I will reply to anything that comes from people in the first camp or people from the second camp trying to be like people in the first.</p>
+</article>
+
+<style>
+  article {
+    max-width: 70ch;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    line-height: 1.6;
+  }
+
+  article header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  article header h2 {
+    margin: 0;
+  }
+
+  article a {
+    text-decoration: underline dotted;
+  }
+</style>

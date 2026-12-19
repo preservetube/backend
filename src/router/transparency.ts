@@ -1,5 +1,6 @@
 import { Elysia } from 'elysia';
 import { sql } from 'kysely'
+import { jsonArrayFrom } from 'kysely/helpers/postgres'
 
 import { db } from '@/utils/database'
 import { m, eta, error } from '@/utils/html'
@@ -67,13 +68,38 @@ app.get('/deletion', async ({ set }) => {
     return cached
   }
 
-  const deletionVideos = await db.selectFrom('videos')
-    .where('deletion_stage', 'is not', null)
-    .selectAll()
-    .execute()
+  const [deletionVideos, channelRemovals] = await Promise.all([
+    db.selectFrom('videos')
+      .where('deletion_stage', 'in', ['pending_delete', 'soft_delete', 'deleted'])
+      .select(['id', 'title', 'channel', 'deletion_stage'])
+      .orderBy('channel')
+      .orderBy('title')
+      .execute(),
+    db.selectFrom('channel_removals')
+      .select(eb => [
+        'name',
+        sql<string>`to_char(removal_date, 'YYYY-MM-DD')`.as('date'),
+        sql<string>`to_char(removal_date, 'FMMonth FMDD, YYYY')`.as('displayDate'),
+        jsonArrayFrom(eb.selectFrom('videos')
+          .innerJoin('channel_removal_videos', join => join
+            .onRef('channel_removal_videos.channel_id', '=', 'videos.channelId')
+            .onRef('channel_removal_videos.video_id', '=', 'videos.id')
+            .onRef('channel_removal_videos.source', '=', 'videos.source'))
+          .select(['videos.id', 'videos.title'])
+          .whereRef('channel_removal_videos.channel_id', '=', 'channel_removals.channel_id')
+          .where('disabled', '=', false)
+          .where('deletion_stage', 'is distinct from', 'deleted')
+          .orderBy('title')
+          .orderBy('id')).as('videos'),
+      ])
+      .orderBy('removal_date')
+      .orderBy('name')
+      .execute(),
+  ])
     
   const html = await m(eta.render('./deletion', { 
     title: 'Deletion Log | PreserveTube',
+    channelRemovals: channelRemovals.filter(channel => channel.videos.length),
     pendingDelete: deletionVideos.filter(v => v.deletion_stage === 'pending_delete'),
     softDelete: deletionVideos.filter(v => v.deletion_stage === 'soft_delete'),
     deleted: deletionVideos.filter(v => v.deletion_stage === 'deleted'),
